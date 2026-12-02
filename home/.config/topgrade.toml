@@ -1,5 +1,5 @@
 # `topgrade` (or `up`) updates everything: Homebrew + apps, mise runtimes, rustup,
-# Claude Code, gcloud, krew, Office, gh extensions...
+# Claude Code, gcloud, krew, gh extensions...
 # Reference: topgrade --config-reference
 
 [misc]
@@ -8,6 +8,9 @@ disable = [
   "containers",  # don't re-pull every local Docker image
   "gem",         # gems belong to projects (bundler), not the global Ruby
   "mas",         # updates every App Store app (GarageBand, iMovie...); macOS auto-updates these anyway
+  "node", "pnpm", "yarn", "bun_packages",  # global JS tools come from mise; projects pin theirs via corepack
+  "pip3",        # would upgrade pip in Apple's CLT Python; Python is uv's job
+  "microsoft_office",  # Microsoft AutoUpdate handles Office by itself
 ]
 cleanup = true
 notify_end = "on_failure"
