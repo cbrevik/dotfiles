@@ -16,13 +16,8 @@
 	defaultBranch = main
 [pull]
 	ff = only
-# Private repos over SSH (go modules, npm git deps). Only these orgs: public
-# GitHub stays on HTTPS so Homebrew etc. work without an SSH key.
-[url "git@github.com:AtB-AS/"]
-	insteadOf = https://github.com/AtB-AS/
-	insteadOf = https://github.com/atb-as/
-[url "git@github.com:varianter/"]
-	insteadOf = https://github.com/varianter/
+[url "git@github.com:"]
+        insteadOf = https://github.com/
 [filter "lfs"]
 	process = git-lfs filter-process
 	required = true

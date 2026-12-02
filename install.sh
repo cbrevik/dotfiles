@@ -19,11 +19,20 @@ if [ ! -x /opt/homebrew/bin/brew ]; then
 fi
 eval "$(/opt/homebrew/bin/brew shellenv)"
 
+# ~/.gitconfig rewrites https://github.com to SSH, which fails before the SSH key
+# is on the machine. Homebrew strips GIT_CONFIG_GLOBAL from git's environment, so
+# move the file aside while brew runs. The trap puts it back even if a step fails.
+restore_gitconfig() { [ -L ~/.gitconfig.install-off ] && mv ~/.gitconfig.install-off ~/.gitconfig; return 0; }
+trap restore_gitconfig EXIT
+[ -L ~/.gitconfig ] && mv ~/.gitconfig ~/.gitconfig.install-off
+
 step "Installing Brewfile packages (sign in to the App Store first for the mas apps)"
 brew update
 brew tap hashicorp/tap
 brew trust --formula hashicorp/tap/terraform 2>/dev/null || true
 brew bundle --file="$DOTFILES/Brewfile"
+
+restore_gitconfig
 
 # --- Link configs with GNU Stow -----------------------------------------------
 # home/ mirrors $HOME. These dirs are created first so Stow links the files
