@@ -15,15 +15,23 @@ abbr gf 'git fixup'
 abbr gfix 'git add -A && git fixup'
 abbr kga 'kubectl get all'
 abbr kcg 'kubectl config get-contexts'
+abbr p 'pnpm'
+abbr --add --set-cursor pkill "lsof -ti tcp:% | xargs kill -9"
 
-# pyenv for handling Python installations
-pyenv init - | source
+# react native
+abbr podi 'cd ios; bundle exec pod install; cd ..'
 
 # jenv for handling Java installations
 jenv init - | source
 
 # z jump command init
 zoxide init fish | source
+# Added by `rbenv init` on Mon 25 Aug 2025 13:12:58 CEST
+status --is-interactive; and rbenv init - --no-rehash fish | source
 
-# ruby env
-status --is-interactive; and rbenv init - fish | source
+# Added by OrbStack: command-line tools and integration
+# This won't be added again if you remove it.
+source ~/.orbstack/shell/init2.fish 2>/dev/null || :
+
+set -gx PATH $PATH $HOME/.krew/bin
+

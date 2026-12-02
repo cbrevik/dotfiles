@@ -1,3 +1,5 @@
+tap 'azure/kubelogin'
+
 # Dev
 brew 'act'
 brew 'azure-cli'
@@ -30,6 +32,7 @@ cask 'anki'
 cask 'beyond-compare'
 cask 'bitwarden'
 cask 'caffeine'
+cask 'ghostty'
 cask 'iterm2'
 cask 'orbstack'
 cask 'postman'

@@ -22,6 +22,10 @@ brew bundle
 rm -rf $HOME/.config/fish
 ln -s $HOME/.dotfiles/.config/fish $HOME/.config/fish
 
+# Setup ghostty config
+rm -rf $HOME/.config/ghostty
+ln -s $HOME/.dotfiles/.config/ghostty $HOME/.config/ghostty
+
 # Setup gitconfig
 rm $HOME/.gitconfig
 ln -s $HOME/.dotfiles/.gitconfig $HOME/.gitconfig
