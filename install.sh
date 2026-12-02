@@ -58,6 +58,8 @@ while read -r rel; do
 done
 cd "$DOTFILES"
 stow --dir="$DOTFILES" --target="$HOME" --restow home
+# A running Rex server read its config before init.lua was linked; make it re-read.
+command -v rex >/dev/null 2>&1 && rex config reload --autostart=false >/dev/null 2>&1 || true
 
 # --- App settings stored in macOS preferences ----------------------------------
 step "Applying Rex settings (restart Rex to see them)"
