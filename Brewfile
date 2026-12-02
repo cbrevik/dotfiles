@@ -72,7 +72,7 @@ cask 'miro'
 cask 'raycast'
 cask 'slack'
 cask 'spotify'
-cask 'tailscale'
+cask 'tailscale-app'
 cask 'vlc'
 cask 'zed'
 
