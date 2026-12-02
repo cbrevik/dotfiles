@@ -1,49 +1,69 @@
-#!/bin/sh
-# Inspired by https://github.com/driesvints/dotfiles
+#!/usr/bin/env bash
+# Set up (or re-sync) this Mac from ~/.dotfiles. Safe to run again any time.
+set -euo pipefail
 
-echo "Setting up your Mac..."
+DOTFILES="$(cd "$(dirname "$0")" && pwd)"
+step() { printf '\n\033[1;34m==> %s\033[0m\n' "$*"; }
 
-echo "Some of these commands require root, so please auth once:"
-sudo -v
+# --- Xcode command line tools (git, compilers) --------------------------------
+if ! xcode-select -p >/dev/null 2>&1; then
+  step "Installing Xcode command line tools (finish the dialog, then re-run this script)"
+  xcode-select --install
+  exit 0
+fi
 
-# Check for Homebrew and install if we don't have it
-if test ! $(which brew); then
+# --- Homebrew -----------------------------------------------------------------
+if [ ! -x /opt/homebrew/bin/brew ]; then
+  step "Installing Homebrew"
   /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 fi
+eval "$(/opt/homebrew/bin/brew shellenv)"
 
-# Update Homebrew recipes
+step "Installing Brewfile packages (sign in to the App Store first for the mas apps)"
 brew update
+brew tap hashicorp/tap
+brew trust --formula hashicorp/tap/terraform 2>/dev/null || true
+brew bundle --file="$DOTFILES/Brewfile"
 
-# Install all our dependencies with bundle (See Brewfile)
-brew tap homebrew/bundle
-brew bundle
+# --- Link configs with GNU Stow -----------------------------------------------
+# home/ mirrors $HOME. These dirs are created first so Stow links the files
+# inside them instead of the whole directory (apps keep their state there).
+step "Linking configs into \$HOME"
+mkdir -p ~/.config ~/.config/git ~/.config/zed ~/.claude
+mkdir -p -m 700 ~/.ssh
 
-# Setup fish config
-rm -rf $HOME/.config/fish
-ln -s $HOME/.dotfiles/.config/fish $HOME/.config/fish
+# Move real files/dirs that would block a link out of the way (once).
+# fish, nvim and rex are linked as whole directories.
+cd "$DOTFILES/home"
+find . -mindepth 1 \
+  \( -path ./.config/fish -o -path ./.config/nvim -o -path ./.config/rex \) -prune -print \
+  -o \( -type f -o -type l \) -print |
+while read -r rel; do
+  target="$HOME/${rel#./}"
+  if [ -e "$target" ] && [ ! -L "$target" ]; then
+    echo "  backing up $target -> $target.pre-dotfiles"
+    mv "$target" "$target.pre-dotfiles"
+  fi
+done
+cd "$DOTFILES"
+stow --dir="$DOTFILES" --target="$HOME" --restow home
 
-# Setup ghostty config
-rm -rf $HOME/.config/ghostty
-ln -s $HOME/.dotfiles/.config/ghostty $HOME/.config/ghostty
-
-# Setup gitconfig
-rm $HOME/.gitconfig
-ln -s $HOME/.dotfiles/.gitconfig $HOME/.gitconfig
-
-# Install or active the LTS node release
-echo "Install Node LTS"
-sudo n lts
-
-# Install Rust
-curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
-source $HOME/.cargo/env
-rustup toolchain install stable
-rustup default stable
-
-
-# Make fish the default shell
-if ! grep $(which fish) /etc/shells; then
-    echo "Adding fish to /etc/shells"
-    echo $(which fish) | sudo tee -a /etc/shells
+# --- Rust ---------------------------------------------------------------------
+if ! command -v rustup >/dev/null 2>&1 && [ ! -x "$HOME/.cargo/bin/rustup" ]; then
+  step "Installing Rust (rustup)"
+  curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y --no-modify-path
 fi
-sudo chsh -s $(which fish)
+"$HOME/.cargo/bin/rustup" default stable >/dev/null
+
+# --- fish as login shell ------------------------------------------------------
+FISH="$(brew --prefix)/bin/fish"
+if ! grep -qx "$FISH" /etc/shells; then
+  step "Adding fish to /etc/shells"
+  echo "$FISH" | sudo tee -a /etc/shells >/dev/null
+fi
+if [ "$(dscl . -read ~ UserShell | awk '{print $2}')" != "$FISH" ]; then
+  step "Making fish your login shell"
+  chsh -s "$FISH"
+fi
+
+step "Done. Open a new terminal."
