@@ -39,7 +39,7 @@ restore_gitconfig
 # inside them instead of the whole directory (apps keep their state there).
 step "Linking configs into \$HOME"
 mkdir -p ~/.config ~/.config/git ~/.config/zed ~/.claude
-mkdir -p -m 700 ~/.ssh
+mkdir -p -m 700 ~/.ssh ~/.ssh/controlmasters   # ssh ControlPath needs this
 
 # Move real files/dirs that would block a link out of the way (once).
 # fish, nvim and rex are linked as whole directories.
