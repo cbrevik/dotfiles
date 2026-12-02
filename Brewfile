@@ -1,41 +1,88 @@
-tap 'azure/kubelogin'
+# Install:            brew bundle
+# What's missing:     brew bundle check --verbose
+# Installed, not here: brew bundle cleanup        (add --force to uninstall)
 
-# Dev
-brew 'act'
-brew 'azure-cli'
-brew 'cmake'
+tap 'hashicorp/tap'   # terraform (core formula is frozen at the last MPL version)
+tap 'nikolaia/tap'    # heylisten
+
+# --- Shell & everyday CLI -----------------------------------------------------
 brew 'fish'
 brew 'fzf'
+brew 'jq'
+brew 'yq'
+brew 'neovim'
+brew 'tree-sitter-cli' # Neovim/LazyVim builds treesitter parsers with it
+brew 'ripgrep'
+brew 'zoxide'
+brew 'stow'            # symlinks this repo into $HOME
+brew 'mise'            # runtime versions: node, java, ruby, go, python...
+brew 'qrtool'
+brew 'mas'             # Mac App Store CLI (for the mas lines below)
+
+# --- Git & signing ------------------------------------------------------------
 brew 'git'
 brew 'git-crypt'
 brew 'git-lfs'
 brew 'gh'
 brew 'gnupg'
-brew 'helm'
-brew 'imagemagick'
-brew 'jwt-cli'
-brew 'jenv'
-brew 'jq'
-brew 'kubelogin'
-brew 'n'
-brew 'neovim'
-brew 'mvn'
-# save gpg passphrase in keychain
-brew 'pinentry-mac'
-brew 'ripgrep'
-brew 'sdl2'
-brew 'yarn'
-brew 'zoxide'
+brew 'pinentry-mac'    # saves the GPG passphrase in the keychain
 
-# Apps
+# --- JS tooling (Node itself comes from mise) ---------------------------------
+brew 'bun'
+brew 'pnpm'
+
+# --- Mobile / React Native ----------------------------------------------------
+brew 'watchman'        # Metro file watching
+brew 'ios-deploy'
+brew 'mint'            # Swift CLI tool runner
+brew 'xcodes'          # install/switch Xcode versions
+
+# --- Protobuf / gRPC ----------------------------------------------------------
+brew 'buf'
+brew 'protobuf'
+brew 'grpcurl'
+
+# --- Cloud, Kubernetes & secrets ----------------------------------------------
+brew 'azure-cli'
+brew 'kubelogin'
+brew 'helm'
+brew 'kubectx'
+brew 'sops'
+brew 'hashicorp/tap/terraform'
+brew 'jwt-cli'
+brew 'mkcert'          # locally trusted HTTPS certs for local dev
+cask 'gcloud-cli'
+cask 'orbstack'        # docker + kubectl + k8s
+
+# --- Apps ---------------------------------------------------------------------
+cask 'android-studio'
 cask 'anki'
 cask 'beyond-compare'
-cask 'bitwarden'
+cask 'bruno'
 cask 'caffeine'
-cask 'ghostty'
-cask 'iterm2'
-cask 'orbstack'
-cask 'postman'
+cask 'claude'
+cask 'claude-code@latest'
+cask 'discord'
+cask 'figma'
+brew 'nikolaia/tap/heylisten'
+cask 'jetbrains-toolbox'
+cask 'miro'
 cask 'raycast'
 cask 'slack'
 cask 'spotify'
+cask 'tailscale'
+cask 'vlc'
+cask 'zed'
+
+# --- Microsoft 365 (updates via Microsoft AutoUpdate; sign in once) ---
+cask 'microsoft-outlook'
+cask 'microsoft-teams'
+cask 'microsoft-word'
+cask 'microsoft-excel'
+cask 'microsoft-powerpoint'
+
+# --- Mac App Store (sign in to the App Store first) ---------------------------
+mas 'Bitwarden', id: 1352778147   # App Store build is the one with the Safari extension
+mas 'reMarkable', id: 1276493162
+
+# Installed by hand: Rex (no Homebrew cask; the `rex` formula is an unrelated tool).
