@@ -37,7 +37,7 @@ To track a new config file, move it into the same path under `home/` and re-run 
 ### On the old Mac, before you switch
 
 1. `up`, then commit and push this repo.
-2. Send the secrets that must never be in git (SSH key, `~/.gnupg`, kube config, `.npmrc`/`.netrc`, gradle properties, docker config, mkcert CA, git-crypt key) over Tailscale:
+2. Send the secrets that must never be in git (SSH key, `~/.gnupg`, kube config, `.npmrc`/`.netrc`, gradle properties, docker config, mkcert CA) over Tailscale:
    ```sh
    tailscale status                  # find the new Mac's name
    ~/.dotfiles/bin/send-secrets <new-mac>
