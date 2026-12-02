@@ -53,12 +53,12 @@ To track a new config file, move it into the same path under `home/` and re-run 
    xcode-select --install
    git clone https://github.com/cbrevik/dotfiles.git ~/.dotfiles   # HTTPS: no SSH key yet
    ```
-3. Run `~/.dotfiles/install.sh`. It installs Homebrew, the Brewfile, links configs, installs runtimes with mise, Rust, and makes fish your shell. If it stops halfway, fix the problem and run it again.
-4. Accept the Taildrop file, then unpack the secrets into place (this fixes permissions and deletes the archive):
+3. Accept the Taildrop file, then unpack the secrets into place (this fixes permissions and deletes the archive):
    ```sh
    ~/.dotfiles/bin/receive-secrets
    ```
    Then switch the repo remote to SSH: `git -C ~/.dotfiles remote set-url origin git@github.com:cbrevik/dotfiles.git`
+4. Run `~/.dotfiles/install.sh`. It installs Homebrew, the Brewfile, links configs, installs runtimes with mise, Rust, and makes fish your shell. If it stops halfway, fix the problem and run it again.
 5. Install by hand:
    - **Rex** (no Homebrew cask)
    - **Xcode**: `xcodes install --latest` (or the version your React Native projects need)
