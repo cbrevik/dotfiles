@@ -47,7 +47,7 @@ brew 'grpcurl'
 # --- Cloud, Kubernetes & secrets ----------------------------------------------
 cask 'azure-cli'
 brew 'kubelogin'
-brew 'helm'
+brew 'helm'            # kustomize --enable-helm needs it to render gcp-infra's helmCharts
 brew 'kubectx'
 brew 'sops'
 brew 'hashicorp/tap/terraform'

@@ -11,6 +11,7 @@ disable = [
   "node", "pnpm", "yarn", "bun_packages",  # global JS tools come from mise; projects pin theirs via corepack
   "pip3",        # would upgrade pip in Apple's CLT Python; Python is uv's job
   "microsoft_office",  # Microsoft AutoUpdate handles Office by itself
+  "helm",        # no helm repos needed: gcp-infra vendors its charts (kustomize helmCharts)
 ]
 cleanup = true
 notify_end = "on_failure"
