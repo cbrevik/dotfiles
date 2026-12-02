@@ -19,11 +19,17 @@ if [ ! -x /opt/homebrew/bin/brew ]; then
 fi
 eval "$(/opt/homebrew/bin/brew shellenv)"
 
+# ~/.gitconfig rewrites https://github.com to SSH. Homebrew taps are public, so
+# ignore that config here: then this works before the SSH key is on the machine.
+export GIT_CONFIG_GLOBAL=/dev/null
+
 step "Installing Brewfile packages (sign in to the App Store first for the mas apps)"
 brew update
 brew tap hashicorp/tap
 brew trust --formula hashicorp/tap/terraform 2>/dev/null || true
 brew bundle --file="$DOTFILES/Brewfile"
+
+unset GIT_CONFIG_GLOBAL
 
 # --- Link configs with GNU Stow -----------------------------------------------
 # home/ mirrors $HOME. These dirs are created first so Stow links the files
