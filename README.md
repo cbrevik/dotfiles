@@ -5,6 +5,8 @@ macOS setup: Homebrew for packages and apps, mise for language runtimes, GNU Sto
 ```
 Brewfile                 every CLI tool and app (brew, cask, mas)
 install.sh               set up or re-sync a Mac (safe to re-run)
+bin/send-secrets         send secrets (never in git) to another Mac over Tailscale
+bin/receive-secrets      unpack them on the receiving Mac
 home/                    mirrors $HOME, linked with `stow home`
   .config/fish           shell (linked as a whole directory)
   .config/nvim           LazyVim (whole directory)
@@ -35,15 +37,12 @@ To track a new config file, move it into the same path under `home/` and re-run 
 ### On the old Mac, before you switch
 
 1. `up`, then commit and push this repo.
-2. Copy these secrets to the new Mac by hand (AirDrop, or a Bitwarden secure note). **Never commit them.**
-   - `~/.ssh/id_ed25519` and `id_ed25519.pub`
-   - `~/.gnupg/` (GPG signing key). Or export it: `gpg --export-secret-keys --armor 9ED88DB75E250456 > key.asc`
-   - `~/.kube/config`
-   - `~/.npmrc`, `~/.netrc` (registry and API tokens)
-   - `~/.gradle/gradle.properties` (signing and registry credentials)
-   - `~/.docker/config.json` (or just `docker login` again)
-   - The git-crypt key(s) you use to unlock repos
-   - Optional: the mkcert CA (`~/Library/Application Support/mkcert`), so existing local certs stay trusted. Otherwise run `mkcert -install` again.
+2. Send the secrets that must never be in git (SSH key, `~/.gnupg`, kube config, `.npmrc`/`.netrc`, gradle properties, docker config, mkcert CA, git-crypt key) over Tailscale:
+   ```sh
+   tailscale status                  # find the new Mac's name
+   ~/.dotfiles/bin/send-secrets <new-mac>
+   ```
+   The list lives in `bin/send-secrets`. Add to it when you start keeping a new secret file.
 3. Check that nothing important lives only on this Mac: `~/Dev` repos with unpushed branches or stashes.
 
 ### On the new Mac
@@ -55,9 +54,9 @@ To track a new config file, move it into the same path under `home/` and re-run 
    git clone https://github.com/cbrevik/dotfiles.git ~/.dotfiles   # HTTPS: no SSH key yet
    ```
 3. Run `~/.dotfiles/install.sh`. It installs Homebrew, the Brewfile, links configs, installs runtimes with mise, Rust, and makes fish your shell. If it stops halfway, fix the problem and run it again.
-4. Put the secrets from the old Mac in place, then fix permissions:
+4. Accept the Taildrop file, then unpack the secrets into place (this fixes permissions and deletes the archive):
    ```sh
-   chmod 700 ~/.ssh ~/.gnupg && chmod 600 ~/.ssh/id_ed25519
+   ~/.dotfiles/bin/receive-secrets
    ```
    Then switch the repo remote to SSH: `git -C ~/.dotfiles remote set-url origin git@github.com:cbrevik/dotfiles.git`
 5. Install by hand:
