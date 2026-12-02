@@ -1,0 +1,13 @@
+#!/bin/sh
+# Starts the Grafana MCP server for Claude Code, read-only, against AtB's Grafana Cloud.
+# The service account token (Viewer role) lives in the macOS Keychain, never in git:
+#   security add-generic-password -U -s grafana-mcp -a mittatb -w
+# (prompts for the token; -U replaces an existing one)
+token=$(security find-generic-password -s grafana-mcp -a mittatb -w 2>/dev/null) || {
+  echo "grafana-mcp: no token in Keychain. Add it with:" >&2
+  echo "  security add-generic-password -U -s grafana-mcp -a mittatb -w" >&2
+  exit 1
+}
+export GRAFANA_URL="https://mittatb.grafana.net"
+export GRAFANA_SERVICE_ACCOUNT_TOKEN="$token"
+exec mcp-grafana --disable-write "$@"

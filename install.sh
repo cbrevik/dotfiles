@@ -66,6 +66,12 @@ if ! command -v rustup >/dev/null 2>&1 && [ ! -x "$HOME/.cargo/bin/rustup" ]; th
 fi
 "$HOME/.cargo/bin/rustup" default stable >/dev/null
 
+# --- Claude Code MCP servers (user scope, stored in ~/.claude.json) ------------
+if command -v claude >/dev/null 2>&1 && ! claude mcp get grafana >/dev/null 2>&1; then
+  step "Registering Grafana MCP server with Claude Code"
+  claude mcp add --scope user grafana -- "$DOTFILES/bin/grafana-mcp"
+fi
+
 # --- fish as login shell ------------------------------------------------------
 FISH="$(brew --prefix)/bin/fish"
 if ! grep -qx "$FISH" /etc/shells; then
