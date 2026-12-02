@@ -68,8 +68,8 @@ fi
 
 # --- Claude Code MCP servers (user scope, stored in ~/.claude.json) ------------
 if command -v claude >/dev/null 2>&1 && ! claude mcp get grafana >/dev/null 2>&1; then
-  step "Registering Grafana MCP server with Claude Code"
-  claude mcp add --scope user grafana -- "$DOTFILES/bin/grafana-mcp"
+  step "Registering Grafana Cloud MCP server with Claude Code (sign in on first use)"
+  claude mcp add --scope user --transport http grafana https://mcp.grafana.com/mcp/mittatb.grafana.net
 fi
 
 # --- fish as login shell ------------------------------------------------------

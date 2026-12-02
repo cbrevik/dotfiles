@@ -53,7 +53,6 @@ brew 'sops'
 brew 'hashicorp/tap/terraform'
 brew 'jwt-cli'
 brew 'mkcert'          # locally trusted HTTPS certs for local dev
-brew 'mcp-grafana'     # Grafana (logs, metrics, dashboards) for Claude Code, see bin/grafana-mcp
 cask 'gcloud-cli'
 cask 'orbstack'        # docker + kubectl + k8s
 

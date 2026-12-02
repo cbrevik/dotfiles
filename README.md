@@ -5,7 +5,6 @@ macOS setup: Homebrew for packages and apps, mise for language runtimes, GNU Sto
 ```
 Brewfile                 every CLI tool and app (brew, cask, mas)
 install.sh               set up or re-sync a Mac (safe to re-run)
-bin/grafana-mcp          read-only Grafana MCP server for Claude Code (token from Keychain)
 home/                    mirrors $HOME, linked with `stow home`
   .config/fish           shell (linked as a whole directory)
   .config/nvim           LazyVim (whole directory)
@@ -66,6 +65,6 @@ To track a new config file, move it into the same path under `home/` and re-run 
    - **Xcode**: `xcodes install --latest` (or the version your React Native projects need)
    - Android SDK / NDK: open Android Studio once and let it install them
 6. Sign in again: `gh auth login`, `az login`, `gcloud auth login`, Slack, Teams/Outlook, Bitwarden (turn on its Safari extension), Tailscale, Raycast (import settings from the old Mac).
-7. Grafana for Claude Code: create a token for a **Viewer** service account in mittatb.grafana.net (Administration → Service accounts), then store it in the Keychain: `security add-generic-password -U -s grafana-mcp -a mittatb -w` (it prompts for the token). `install.sh` already registered the MCP server; check with `claude mcp get grafana`.
+7. Grafana for Claude Code: `install.sh` registers Grafana Cloud's hosted MCP server. The first time Claude uses it, sign in through the browser and tick only **Read access**.
 8. Reinstall agent skills (they aren't in this repo): `npx skills add mattpocock/skills` plus `find-skills`. `~/.agents/.skill-lock.json` on the old Mac lists the sources. The Rex skill comes with Rex.
 9. Run `up` once. Open a new terminal and check: `node -v`, `java -version`, `git commit` (GPG signing), `ssh -T git@github.com`.
