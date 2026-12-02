@@ -42,13 +42,15 @@ mkdir -p ~/.config ~/.config/git ~/.config/zed ~/.claude
 mkdir -p -m 700 ~/.ssh ~/.ssh/controlmasters   # ssh ControlPath needs this
 
 # Move real files/dirs that would block a link out of the way (once).
-# fish, nvim and rex are linked as whole directories.
+# fish, nvim, rex and mise are linked as whole directories.
 cd "$DOTFILES/home"
 find . -mindepth 1 \
-  \( -path ./.config/fish -o -path ./.config/nvim -o -path ./.config/rex \) -prune -print \
+  \( -path ./.config/fish -o -path ./.config/nvim -o -path ./.config/rex -o -path ./.config/mise \) -prune -print \
   -o \( -type f -o -type l \) -print |
 while read -r rel; do
   target="$HOME/${rel#./}"
+  # Skip anything already served from the repo, e.g. via a linked parent directory
+  [ "$(realpath "$target" 2>/dev/null)" = "$DOTFILES/home/${rel#./}" ] && continue
   if [ -e "$target" ] && [ ! -L "$target" ]; then
     echo "  backing up $target -> $target.pre-dotfiles"
     mv "$target" "$target.pre-dotfiles"
