@@ -1,0 +1,16 @@
+# Global tool versions. Projects override these with their own mise.toml,
+# .nvmrc, .node-version or .ruby-version (see settings below).
+# Update everything: mise upgrade   | see what's behind: mise outdated
+[tools]
+node = "24"
+java = "zulu-17"   # React Native Android builds want JDK 17
+ruby = "3.2"
+go = "latest"      # go.mod's toolchain line fetches other versions on demand
+"npm:@openai/codex" = "latest"
+maven = "3"
+
+[settings]
+# Read the version files projects already have (.nvmrc, .node-version, .ruby-version)
+idiomatic_version_file_enable_tools = ["node", "ruby", "java"]
+# yarn/pnpm per project via the packageManager field
+node.corepack = true

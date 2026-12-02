@@ -48,6 +48,17 @@ done
 cd "$DOTFILES"
 stow --dir="$DOTFILES" --target="$HOME" --restow home
 
+# --- Language runtimes via mise (~/.config/mise/config.toml) -------------------
+step "Installing runtimes with mise"
+mise install --yes
+# Let macOS tools (/usr/libexec/java_home, Android Studio, Xcode builds) find mise's JDK
+JDK_LINK=/Library/Java/JavaVirtualMachines/mise-java.jdk
+JDK_SRC="$(mise where java)/Contents"
+if [ "$(readlink "$JDK_LINK/Contents" 2>/dev/null)" != "$JDK_SRC" ]; then
+  sudo mkdir -p "$JDK_LINK"
+  sudo ln -sfn "$JDK_SRC" "$JDK_LINK/Contents"
+fi
+
 # --- Rust ---------------------------------------------------------------------
 if ! command -v rustup >/dev/null 2>&1 && [ ! -x "$HOME/.cargo/bin/rustup" ]; then
   step "Installing Rust (rustup)"
