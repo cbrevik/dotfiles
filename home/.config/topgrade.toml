@@ -1,0 +1,27 @@
+# `topgrade` (or `up`) updates everything: Homebrew + apps, mise runtimes, rustup,
+# App Store, Claude Code, gcloud, krew, Office, gh extensions...
+# Reference: topgrade --config-reference
+
+[misc]
+disable = [
+  "system",      # macOS updates: let System Settings handle those (they reboot)
+  "containers",  # don't re-pull every local Docker image
+  "gem",         # gems belong to projects (bundler), not the global Ruby
+]
+cleanup = true
+notify_end = "on_failure"
+
+[brew]
+autoremove = true
+
+[git]
+# Pull this repo so changes made on another Mac arrive here too
+repos = ["~/.dotfiles"]
+arguments = "--ff-only"
+
+[commands]
+# Install anything added to the Brewfile (e.g. on another Mac)
+"Brewfile" = "brew bundle --file=~/.dotfiles/Brewfile --no-upgrade"
+
+[post_commands]
+"Remember last run" = "mkdir -p ~/.local/state && touch ~/.local/state/topgrade-last-run"

@@ -15,7 +15,9 @@ brew 'tree-sitter-cli' # Neovim/LazyVim builds treesitter parsers with it
 brew 'ripgrep'
 brew 'zoxide'
 brew 'stow'            # symlinks this repo into $HOME
-brew 'mise'            # runtime versions: node, java, ruby, go, python...
+brew 'mise'            # runtime versions: node, java, ruby, go, maven
+brew 'uv'              # Python: uv run, uvx, uv python install
+brew 'topgrade'        # 'up' updates everything
 brew 'qrtool'
 brew 'mas'             # Mac App Store CLI (for the mas lines below)
 
