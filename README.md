@@ -7,6 +7,7 @@ Brewfile                 every CLI tool and app (brew, cask, mas)
 install.sh               set up or re-sync a Mac (safe to re-run)
 bin/send-secrets         send secrets (never in git) to another Mac over Tailscale
 bin/receive-secrets      unpack them on the receiving Mac
+bin/rex-settings         save/apply Rex UI settings (sidebar, tabs, theme) -> macos/rex-settings.tsv
 home/                    mirrors $HOME, linked with `stow home`
   .config/fish           shell (linked as a whole directory)
   .config/nvim           LazyVim (whole directory)
@@ -29,6 +30,8 @@ home/                    mirrors $HOME, linked with `stow home`
 | `mise use -g node@24` | Change a global runtime version (writes `home/.config/mise/config.toml`). Projects use their own `.nvmrc` / `.node-version` / `.ruby-version` / `mise.toml`. |
 | `uv run` / `uvx` | Python. uv fetches Python itself when needed. |
 | `stow -d ~/.dotfiles -t ~ --restow home` | Re-link after adding a file under `home/`. |
+
+Changed Rex's sidebar, tabs or theme? Run `bin/rex-settings save` and commit. Those live in macOS preferences, not in `init.lua`.
 
 To track a new config file, move it into the same path under `home/` and re-run stow.
 

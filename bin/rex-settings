@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+# Rex keeps its UI settings (sidebar, tabs, theme...) in macOS preferences, not in
+# ~/.config/rex/init.lua. This saves them to the repo and applies them on another Mac.
+#   rex-settings save    current Rex settings -> macos/rex-settings.tsv (then commit)
+#   rex-settings apply   macos/rex-settings.tsv -> Rex (restart Rex afterwards)
+set -euo pipefail
+DOMAIN=com.superlogical.rex
+FILE="$(cd "$(dirname "$0")/.." && pwd)/macos/rex-settings.tsv"
+# Workspace.* settings, minus session state that only makes sense on one machine
+SKIP='^Workspace\.(lastFocusedSession|programActivitySeen|activityGroupingResetToPriority)$'
+
+case "${1:-}" in
+  save)
+    keys=$(defaults read "$DOMAIN" | grep -oE '^    "?Workspace\.[A-Za-z]+"? =' | sed 's/[" =]//g' | grep -vE "$SKIP" | sort)
+    : > "$FILE"
+    for k in $keys; do
+      type=$(defaults read-type "$DOMAIN" "$k" | awk '{print $NF}')
+      case "$type" in string|boolean|integer|float) ;; *) continue ;; esac
+      printf '%s\t%s\t%s\n' "$k" "$type" "$(defaults read "$DOMAIN" "$k")" >> "$FILE"
+    done
+    echo "Saved $(wc -l < "$FILE" | tr -d ' ') Rex settings to $FILE"
+    ;;
+  apply)
+    [ -f "$FILE" ] || { echo "No $FILE yet. Run 'rex-settings save' on a configured Mac." >&2; exit 1; }
+    while IFS=$'\t' read -r k type value; do
+      case "$type" in boolean) type=bool; [ "$value" = 1 ] && value=true || value=false ;; esac
+      defaults write "$DOMAIN" "$k" "-$type" "$value"
+    done < "$FILE"
+    echo "Applied Rex settings. Quit and reopen Rex to see them."
+    ;;
+  *) echo "usage: $0 save|apply" >&2; exit 2 ;;
+esac

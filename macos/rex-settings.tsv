@@ -1,0 +1,16 @@
+Workspace.activityGrouping	string	priority
+Workspace.appearance	string	dark
+Workspace.appIcon	string	default
+Workspace.darkThemeID	string	merino-dark
+Workspace.inactivePaneFadeMode	string	both
+Workspace.launchKeyboardLayoutID	string	com.apple.keylayout.Norwegian
+Workspace.lightThemeID	string	merino-light
+Workspace.paneDensity	string	comfortable
+Workspace.sidebarCollapsed	boolean	0
+Workspace.sidebarPosition	string	left
+Workspace.sidebarShowsActivity	boolean	0
+Workspace.sidebarWidth	float	343
+Workspace.tabBarEdge	string	top
+Workspace.tabIconTintMode	string	off
+Workspace.tabStyle	string	vertical
+Workspace.usesStandardInactiveWindowPaneStyles	boolean	1

@@ -59,6 +59,10 @@ done
 cd "$DOTFILES"
 stow --dir="$DOTFILES" --target="$HOME" --restow home
 
+# --- App settings stored in macOS preferences ----------------------------------
+step "Applying Rex settings (restart Rex to see them)"
+"$DOTFILES/bin/rex-settings" apply
+
 # --- Language runtimes via mise (~/.config/mise/config.toml) -------------------
 step "Installing runtimes with mise"
 mise install --yes
