@@ -25,7 +25,7 @@ home/                    mirrors $HOME, linked with `stow home`
 
 | Command | What it does |
 |---|---|
-| `up` | Update everything (topgrade): brew + apps, mise, rustup, App Store, Claude Code, gcloud, krew, Office... then lists anything installed that isn't in the Brewfile. Fish reminds you if it's been more than a week. |
+| `up` | Update everything (topgrade): brew + apps, mise, rustup, Claude Code, gcloud, krew... then lists anything installed that isn't in the Brewfile. Fish reminds you if it's been more than a week. |
 | `brew install x` | Then add it to `Brewfile`, or `up` will list it as drift. |
 | `mise use -g node@24` | Change a global runtime version (writes `home/.config/mise/config.toml`). Projects use their own `.nvmrc` / `.node-version` / `.ruby-version` / `mise.toml`. |
 | `uv run` / `uvx` | Python. uv fetches Python itself when needed. |
