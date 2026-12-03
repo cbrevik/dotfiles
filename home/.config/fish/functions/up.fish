@@ -1,5 +1,5 @@
 function up --description "Update everything (topgrade), then report Brewfile drift"
-    topgrade $argv
+    HOMEBREW_NO_ASK=1 topgrade $argv   # no "proceed?" question mid-run; manual brew commands still ask
     or return
     echo
     echo "Installed but not in ~/.dotfiles/Brewfile (add them, or 'brew bundle cleanup --force' to remove):"
