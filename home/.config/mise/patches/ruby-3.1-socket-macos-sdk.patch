@@ -1,0 +1,11 @@
+--- a/ext/socket/extconf.rb
++++ b/ext/socket/extconf.rb
+@@ -660,7 +660,7 @@
+ int t(struct in6_addr *addr) {return IN6_IS_ADDR_UNSPECIFIED(addr);}
+ SRC
+     print "fixing apple's netinet6/in6.h ..."; $stdout.flush
+-    in6 = File.read("/usr/include/#{hdr}")
++    in6 = File.read(File.join(`xcrun --show-sdk-path`.chomp, "usr/include", hdr))
+     if in6.gsub!(/\*\(const\s+__uint32_t\s+\*\)\(const\s+void\s+\*\)\(&(\(\w+\))->s6_addr\[(\d+)\]\)/) do
+         i, r = $2.to_i.divmod(4)
+         if r.zero?
