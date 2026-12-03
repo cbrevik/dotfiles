@@ -19,6 +19,7 @@ brew 'mise'            # runtime versions: node, java, ruby, go, maven
 brew 'uv'              # Python: uv run, uvx, uv python install
 brew 'topgrade'        # 'up' updates everything
 brew 'qrtool'
+brew 'imagemagick'
 brew 'mas'             # Mac App Store CLI (for the mas lines below)
 
 # --- Git & signing ------------------------------------------------------------
