@@ -6,7 +6,6 @@ node = "24"
 java = "zulu-17"   # React Native Android builds want JDK 17
 ruby = "3.2"
 go = "latest"      # go.mod's toolchain line fetches other versions on demand
-"npm:@openai/codex" = "latest"
 maven = "3"
 
 [settings]
