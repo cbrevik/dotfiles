@@ -18,6 +18,7 @@ home/                    mirrors $HOME, linked with `stow home`
   .config/topgrade.toml  what `up` updates
   .claude/               Claude Code settings, CLAUDE.md, statusline
   .ssh/config            ssh config only, never keys
+  Library/Application Support/Beyond Compare 5/BCCommands.xml   BC keyboard shortcuts
   .gitconfig .zprofile .zshenv
 ```
 

@@ -38,7 +38,7 @@ restore_gitconfig
 # home/ mirrors $HOME. These dirs are created first so Stow links the files
 # inside them instead of the whole directory (apps keep their state there).
 step "Linking configs into \$HOME"
-mkdir -p ~/.config ~/.config/git ~/.config/zed ~/.claude
+mkdir -p ~/.config ~/.config/git ~/.config/zed ~/.claude "$HOME/Library/Application Support/Beyond Compare 5"
 mkdir -p -m 700 ~/.ssh ~/.ssh/controlmasters   # ssh ControlPath needs this
 
 # Move real files/dirs that would block a link out of the way (once).
