@@ -76,6 +76,7 @@ cask 'slack'
 cask 'tailscale-app'
 cask 'vlc'
 cask 'zed'
+cask 'zen'
 
 # --- Microsoft 365 (updates via Microsoft AutoUpdate; sign in once) ---
 cask 'microsoft-outlook'
