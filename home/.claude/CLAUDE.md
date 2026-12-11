@@ -17,3 +17,8 @@ When `REX_BLOCK` is set (I'm in Rex), delegate whenever it pays off: parallel jo
 - Give each one a self-contained prompt, and tell it to write its final report to a file in your scratchpad. Watch with Monitor for either the report file or the job's exit: poll `rex block call -b BLOCK process` alongside the file, and report a dead pane or an exit without a report straight away. Then read the report.
 - End each job's prompt with this last step, after it writes its report: ask me in its own pane, with its question tool, whether to close the pane ("Keep it open" first, "Close this pane" second). If I choose to close it, it runs `rex block close "$REX_BLOCK"`. When you give me your answer, list the job panes still open by label and remind me that `close-agents` closes them all; close one yourself (`rex block close BLOCK`) only when I ask.
 - If you plan more than one round with a job (pairing, follow-ups after its first report), leave the close question out of its prompt. Tell it to write a new report file each round, send each follow-up with `rex send -b BLOCK "TEXT"` and then `rex send-key -b BLOCK Enter`, and only send when its `program_status` is `idle`, not `working` or `blocked`. When the pairing is over, send one last message asking it to ask me whether to close its pane, as above.
+
+## Reviewing changes with Hunk
+
+- After you change code or config files, end with a one-line offer to walk me through the diff in Hunk. Don't offer for trivial one-line edits.
+- If I accept, ask me to open `hunk diff` (or `hunk show` for a commit) in a pane beside you, unless one is already open (`hunk session list`). Then use the `hunk-review` skill: steer my view and leave notes on the hunks that matter, not every hunk.

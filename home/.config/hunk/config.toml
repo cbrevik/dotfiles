@@ -1,0 +1,12 @@
+agent_notes = true
+wrap_lines = true
+theme = "github-dark-default"
+mode = "auto"
+line_numbers = true
+hunk_headers = true
+menu_bar = true
+copy_decorations = false
+cursor_line = "row"
+
+[vcs]
+watch = true

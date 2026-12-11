@@ -20,6 +20,7 @@ brew 'uv'              # Python: uv run, uvx, uv python install
 brew 'topgrade'        # 'up' updates everything
 brew 'qrtool'
 brew 'imagemagick'
+brew 'hunk'            # diff viewer for reviewing Claude's changes (skill: hunk-review)
 brew 'mas'             # Mac App Store CLI (for the mas lines below)
 
 # --- Git & signing ------------------------------------------------------------

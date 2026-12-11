@@ -4,6 +4,9 @@
 	signingKey = BF7A3877E4D772C697EE78119ED88DB75E250456
 [diff]
 	tool = bc3
+[pager]
+	diff = hunk pager
+	show = hunk pager
 [difftool "bc3"]
 	trustExitCode = true
 [merge]
