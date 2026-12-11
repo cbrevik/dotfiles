@@ -1,9 +1,9 @@
 agent_notes = true
 wrap_lines = true
-theme = "github-dark-default"
+theme = "auto"
 mode = "auto"
 line_numbers = true
-hunk_headers = true
+hunk_headers = false
 menu_bar = true
 copy_decorations = false
 cursor_line = "row"

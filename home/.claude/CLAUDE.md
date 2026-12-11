@@ -20,5 +20,7 @@ When `REX_BLOCK` is set (I'm in Rex), delegate whenever it pays off: parallel jo
 
 ## Reviewing changes with Hunk
 
-- After you change code or config files, end with a one-line offer to walk me through the diff in Hunk. Don't offer for trivial one-line edits.
-- If I accept, ask me to open `hunk diff` (or `hunk show` for a commit) in a pane beside you, unless one is already open (`hunk session list`). Then use the `hunk-review` skill: steer my view and leave notes on the hunks that matter, not every hunk.
+- If a Hunk session is already open for the repo (`hunk session list`), always use it: reload it to show what you changed and steer my view there. Use the `hunk-review` skill.
+- If none is open, ask me before you start implementing (not after) whether to open Hunk beside you, and whether you should leave notes in it. Both are my choice each time; ask in one question. If I say yes, open it yourself in a split to the right: `rex split -b "$REX_BLOCK" --split=right --focus=false --keep-open --label "hunk: REPO" -c DIR -- hunk diff --watch`.
+- Leave notes only on the hunks that matter (intent, risks, things I wouldn't spot), not every hunk.
+- Hunk doesn't tell you when I comment, and it loses all notes when the window closes. When I ask you to review my notes, read them (`hunk session comment list --type user --json`), make the changes, and answer in each thread with `--reply-to`. Don't build workarounds for saving notes.
