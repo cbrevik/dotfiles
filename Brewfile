@@ -89,5 +89,6 @@ cask 'microsoft-powerpoint'
 # --- Mac App Store (sign in to the App Store first) ---------------------------
 mas 'Bitwarden', id: 1352778147   # App Store build is the one with the Safari extension
 mas 'reMarkable', id: 1276493162
+mas 'Xcode', id: 497799835        # App Store build; listed so 'brew bundle cleanup' never removes it
 
 # Installed by hand: Rex (no Homebrew cask; the `rex` formula is an unrelated tool).

@@ -17,7 +17,7 @@ function up --description "Update everything (topgrade), then report Brewfile dr
         return 1
     end
     echo
-    echo "Installed but not in ~/.dotfiles/Brewfile (add them, or 'brew bundle cleanup --force' to remove):"
+    echo "Installed but not in ~/.dotfiles/Brewfile (add what you want to keep; 'brew bundle cleanup --force' uninstalls EVERYTHING listed, App Store apps too):"
     brew bundle cleanup --file=~/.dotfiles/Brewfile 2>/dev/null | grep -vE '^(Would|Run )' ; or echo "  nothing, all in sync"
     __up_status done "Everything updated"
 end
