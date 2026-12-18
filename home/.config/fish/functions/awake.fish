@@ -9,6 +9,8 @@ function awake --description "Keep Mac awake across lid close (wraps pmset disab
                     _awake_off
                 case status
                     _awake_status
+                case setup
+                    _awake_setup
                 case -h --help help
                     _awake_help
                 case '*'
@@ -25,9 +27,28 @@ function _awake_help
     echo "awake 2h | 30m | 45s  keep awake for that long, then allow sleep again"
     echo "awake off             allow sleep again now"
     echo "awake status          show SleepDisabled, pending reset, battery, thermal"
+    echo "awake setup           one time per Mac: allow toggling sleep without a password"
     echo ""
     echo "Battery safety net: whichever form you use, awake also allows sleep early"
     echo "if the battery drops below $AWAKE_LOW_PCT% while discharging."
+end
+
+# Lets this user run exactly 'pmset -a disablesleep 0|1' as root without a password,
+# so the background watcher can re-enable sleep with nobody at the keyboard.
+function _awake_setup
+    set -l tmp (mktemp -t awake.sudoers)
+    printf '%s ALL=(root) NOPASSWD: /usr/bin/pmset -a disablesleep 0, /usr/bin/pmset -a disablesleep 1\n' $USER >$tmp
+    if not visudo -cf $tmp >/dev/null
+        echo "awake: generated sudoers rule is invalid, not installing:" >&2
+        cat $tmp >&2
+        rm -f $tmp
+        return 1
+    end
+    sudo install -m 440 -o root -g wheel $tmp /etc/sudoers.d/awake
+    and echo "awake: sudoers rule installed (/etc/sudoers.d/awake)."
+    set -l st $status
+    rm -f $tmp
+    return $st
 end
 
 function _awake_parse_duration
@@ -62,8 +83,7 @@ function _awake_on
 
     if not sudo -n pmset -a disablesleep 1 2>/dev/null
         echo "awake: can't enable passwordless sleep toggle." >&2
-        echo "       Install the sudoers rule first (one time):" >&2
-        echo "         sudo install -m 440 -o root -g wheel /tmp/awake.sudoers /etc/sudoers.d/awake" >&2
+        echo "       Run 'awake setup' once to install the sudoers rule." >&2
         return 1
     end
 
